@@ -1,0 +1,26 @@
+const paths={
+home:'M3 10l9-8 9 8v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1Z',
+library:'M3 4v16M7 4v16M11 7v13M14 4l6 16M3 7h4M3 17h4',
+course:'M2 6l10-4 10 4-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+problems:'M8 5H5a1 1 0 0 0-1 1v14q0 1 1 1h14q1 0 1-1V6q0-1-1-1h-3M8 3h8v4H8zM8 12h.2M12 12h4M8 16h.2M12 16h4',
+wrong:'M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6M9 15l1-4 9-9 3 3-9 9zM17 4l3 3',
+lab:'M9 3h6M10 3v6L3 20q0 1 1 1h16q1 0 1-1L14 9V3M7 14h10',
+graph:'M9 6a3 3 0 1 0 6 0 3 3 0 1 0-6 0M2 18a3 3 0 1 0 6 0 3 3 0 1 0-6 0M16 18a3 3 0 1 0 6 0 3 3 0 1 0-6 0M10 8l-4 7M14 8l4 7M8 18h8',
+stats:'M3 3v18h18M8 16v-5M13 16V5M18 16V8',
+files:'M2 7V5a1 1 0 0 1 1-1h6l2 3h10q1 0 1 1v11q0 1-1 1H3q-1 0-1-1z',
+settings:'M9 3l.5-1h5l.5 2 3 2 2-.3 2 4-2 2v2l2 2-2 4-3-.5-2 1.5-.5 2h-5L9 20l-3-1.5-2 .5-2-4 2-2v-2L2 9l2-4 2 .5 3-1.5zM8.5 12a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0',
+panel:'M4 4h16q1 0 1 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 1-2M9 4v16',
+book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+date:'M6 3v4M18 3v4M3 10h18M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM8 14h1m4 0h1m-6 3h1',
+search:'M18 10.5a7.5 7.5 0 1 0-15 0 7.5 7.5 0 1 0 15 0M16 16l5 5',
+arrow:'M3 12h17m-7-7 7 7-7 7',right:'M9 5l7 7-7 7',back:'M15 5l-7 7 7 7',down:'M5 9l7 7 7-7',
+time:'M21 12a9 9 0 1 0-18 0 9 9 0 1 0 18 0M12 7v5l4 2',
+check:'M5 12l5 5L20 6',close:'M5 5l14 14M5 19L19 5',full:'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',
+exit:'M9 4v5H4M15 4v5h5M15 20v-5h5M9 20v-5H4',
+info:'M21 12a9 9 0 1 0-18 0 9 9 0 1 0 18 0M12 11v5M12 7.5v.5',
+list:'M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1',
+local:'M3 5h18v12H3zM8 21h8M12 17v4',flag:'M6 3h12v18l-6-4-6 4z',
+refresh:'M3 11a9 9 0 1 1 2.5 7M3 4v7h7',page:'M5 3h9l5 5v13H5zM14 3v6h5M9 13h6M9 17h5',
+minus:'M5 12h14',plus:'M5 12h14M12 5v14',leaf:'M4 20L16 8M8 17C1 12 7 3 21 3c0 12-5 18-13 14'
+}
+export const icon=(name,size=20)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[name]+'"/></svg>'
