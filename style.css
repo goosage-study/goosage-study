@@ -24,3 +24,12 @@ dialog::backdrop{background:#142e2766}
 table{width:100%;border-collapse:collapse;margin:1.8em auto;font-size:.93em}
 th,td{padding:.6em 1em;text-align:left;border-bottom:1px solid var(--line)}
 th{background:var(--side)}
+
+/* The existing wordmark type, nav baseline, toolbar and page widths are shared. */
+header .brand img{aspect-ratio:1;object-fit:contain;flex:none}
+header .mast .brand{gap:12px}
+header .mast .brand img{width:54px}
+@media(max-width:800px){
+  header .mast .brand{gap:9px}
+  header .mast .brand img{width:42px}
+}

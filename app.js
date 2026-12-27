@@ -10,7 +10,7 @@ const save=(key,val)=>{try{localStorage.setItem('reading.'+key,val)}catch{}}
 const unique=arr=>[...new Set(arr)]
 const num=n=>String(n).padStart(2,'0')
 const link=(href,title,tag,sub='')=>`<a class="row" href="${href}"><span><small>${e(tag)}</small><b>${e(title)}</b>${sub?`<em>${e(sub)}</em>`:''}</span>${I('right',17)}</a>`
-const brand=`<a class="brand" href="${root}" aria-label="GOOSAGE STUDY 홈"><img src="${root}assets/brand.svg" alt=""><span>GOOSAGE<small>STUDY</small></span></a>`
+const brand=`<a class="brand" href="${root}" aria-label="GOOSAGE STUDY 홈"><img src="${root}mascot/26d66a5a27122fba8748e293.webp" alt=""><span>GOOSAGE<small>STUDY</small></span></a>`
 const labCards=labs=>labs.map(([name,description],i)=>`<a class="experiment" href="${url('physics-01')}#lab${i+1}"><span>${I('lab',22)}</span><div><b>${e(name)}</b><p>${e(description)}</p></div>${I('arrow',18)}</a>`).join('')
 const banner=(name,field,art,desc)=>`<div class="banner ${art}"><div class="eyebrow">${e(field)}</div><h1>${e(name)}</h1><p>${e(desc)}</p></div>`
 async function start(){

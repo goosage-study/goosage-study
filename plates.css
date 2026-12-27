@@ -1,0 +1,51 @@
+.gallery .plate{
+  width:min(100%,530px);margin:1.55em auto .35em;white-space:normal;scroll-margin-top:122px;cursor:zoom-in;
+  font:15px/1.55 "Malgun Gothic",sans-serif;letter-spacing:-.02em;color:var(--green);
+}
+.plate button{display:block;position:relative;width:100%;cursor:zoom-in;border-radius:9px;
+  background:white;box-shadow:0 0 0 1px #183c3024,0 5px 18px #24382e0b;overflow:hidden}
+.plate img{width:100%;height:auto}
+.plate figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 2px 0}
+.plate figcaption:before{content:attr(data-title);font-weight:600}
+.plate figcaption:after{content:"확대 ↗";font-size:13px;color:#516960;white-space:nowrap}
+.plate button:hover,.plate:focus-within button{box-shadow:0 0 0 2px #527a6e,0 5px 18px #24382e16}
+.gallery .plate.compact{position:relative;display:flex;align-items:center;gap:18px;padding:13px 18px;
+  border:1px solid var(--line);border-radius:10px;background:#f0f3ed}
+.plate.compact button{position:static;width:51px;flex:none;border-radius:4px}
+.plate.compact button:after{position:absolute;inset:0;content:""}
+.plate.compact figcaption{display:block;padding:0;pointer-events:none}
+.plate.compact figcaption:after{display:block;margin-top:3px;content:"전체 목차 확대 ↗"}
+.show-plate{overflow:hidden}
+dialog.plate-viewer{background:#101916;color:#fffef6;inset:0;width:100%;height:100%;max-width:none;
+  max-height:none;margin:0;border-radius:0;overflow:hidden;font:15px/1.4 "Malgun Gothic",sans-serif}
+.plate-viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.plate-viewer::backdrop{background:#101916}
+.plate-viewer button{border-radius:8px;min-width:44px;min-height:44px;font-size:24px;line-height:1}
+.plate-viewer button:hover{background:#ffffff21}
+.plate-viewer button:focus-visible{outline-color:#ffdf98}
+.plate-viewer button:disabled{opacity:.35}
+.plate-head,.plate-controls{display:flex;align-items:center;gap:6px;padding:6px 16px}
+.plate-head{padding-top:max(6px,env(safe-area-inset-top))}
+.plate-head h2{margin:0 auto 0 0;font:600 16px/1.45 "Malgun Gothic",sans-serif}
+.plate-head .fullscreen{font-size:14px;padding-inline:9px;white-space:nowrap;border:1px solid #52605a}
+.plate-head .close{font-size:31px}
+.plate-viewer .canvas{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  min-height:0;min-width:0;touch-action:none;cursor:zoom-in;user-select:none;background:#090e0d}
+.plate-viewer .canvas.zoomed{cursor:grab}
+.plate-viewer .canvas.zoomed:active{cursor:grabbing}
+.plate-viewer .canvas img{pointer-events:none;max-width:none;max-height:none;flex:none}
+.plate-controls{justify-content:center;padding-bottom:max(6px,env(safe-area-inset-bottom))}
+.plate-controls button:nth-child(2){font-size:15px;font-variant-numeric:tabular-nums;min-width:65px;background:#ffffff12}
+.plate-controls span{font-size:13px;color:#c4d2c9;margin-left:12px}
+@media(max-width:560px){
+  .gallery .plate{font-size:14px;margin-top:22px}
+  .plate-head,.plate-controls{padding-inline:9px;gap:4px}
+  .plate-head h2{font-size:14px}
+  .plate-head .fullscreen{font-size:12px}
+  .plate-controls span{font-size:12px;margin-left:5px;text-align:center}
+  .plate-controls i{display:block;height:0;visibility:hidden}
+}
+@media(max-height:480px){
+  .plate-head,.plate-controls{padding-block:0}
+  .plate-head h2{font-size:13px}
+}

@@ -6,7 +6,7 @@ const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 const data=async name=>(await fetch('../../book/'+name+'.json')).json()
 const num=i=>String(i).padStart(2,'0')
 const closeButton=`<button aria-label="닫기" data-close>${I('close')}</button>`
-const brand=`<a href="../../" class="brand" aria-label="GOOSAGE STUDY 홈"><img src="../../assets/brand.svg" alt=""><span>GOOSAGE<small>STUDY</small></span></a>`
+const brand=`<a href="../../" class="brand" aria-label="GOOSAGE STUDY 홈"><img src="../../mascot/26d66a5a27122fba8748e293.webp" alt=""><span>GOOSAGE<small>STUDY</small></span></a>`
 const links=['관성 실험','밀도 실험']
 const progress=`<div class="progress-row"><span>읽은 위치</span><output>0%</output></div><div class="track"><i></i></div>`
 function outline(extra){
