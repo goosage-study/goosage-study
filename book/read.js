@@ -61,7 +61,7 @@ function lesson(d,extra){
  <h1 data-original><small>${esc(number)}</small> ${esc(name.join(' '))}</h1>
  <div class="meta">${I('book',17)} 10개 주제<i></i>${I('lab',17)} 실험 2개<i></i>${I('problems',16)} 확인 문제 3개</div></div>
  <article>${d.sections.map(section).join('')}</article>
- <div class="ending"><a href="../../physics/">${I('back',17)} 기초물리학</a><a href="#start">맨 위로 ↑</a></div>`
+ <div class="ending"><a rel="prev" href="../physics-00/">${I('back',17)} 제00강</a><a href="../../physics/">기초물리학</a><a href="#start">맨 위로 ↑</a></div>`
 }
 function controls(extra){
  const drawer=$('#drawer'),viewer=$('#viewer')

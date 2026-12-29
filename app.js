@@ -4,7 +4,7 @@ const root=new URL('./',import.meta.url).href
 const ver=new URL(import.meta.url).search
 const get=async file=>(await fetch(root+file+ver)).json()
 const e=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const url=id=>root+'lecture/'+(id==='physics-01'?id:'philosophy-'+id)+'/'
+const url=id=>root+'lecture/'+(id.startsWith('physics-')?id:'philosophy-'+id)+'/'
 const read=key=>{try{return localStorage.getItem('reading.'+key)}catch{}}
 const save=(key,val)=>{try{localStorage.setItem('reading.'+key,val)}catch{}}
 const unique=arr=>[...new Set(arr)]
@@ -14,24 +14,39 @@ const brand=`<a class="brand" href="${root}" aria-label="GOOSAGE STUDY 홈"><img
 const labCards=labs=>labs.map(([name,description],i)=>`<a class="experiment" href="${url('physics-01')}#lab${i+1}"><span>${I('lab',22)}</span><div><b>${e(name)}</b><p>${e(description)}</p></div>${I('arrow',18)}</a>`).join('')
 const banner=(name,field,art,desc)=>`<div class="banner ${art}"><div class="eyebrow">${e(field)}</div><h1>${e(name)}</h1><p>${e(desc)}</p></div>`
 async function start(){
+ if(page==='units'){
+  location.replace(url('physics-00')+location.search+location.hash)
+  return
+ }
  const [{subjects,labs,recent},groups,book]=await Promise.all([get('content/catalog.json'),get('content/philosophy.json'),get('book/physics-01.json')])
  const all=groups.flatMap(g=>g.lessons), here=all.find(x=>'philosophy-'+x.id===page)
  const last=all.find(x=>x.id===read('last'))
- const active=here?'philosophy':page
+ const active=here?'philosophy':page==='physics-00'?'physics':page==='converter'?'lab':page
  $('header').innerHTML=`<div class="mast">${brand}<nav>${[['home','홈'],...subjects.map(x=>[x.id,x.name]),['lab','실험실']].map(([key,name])=>`<a ${active===key?'aria-current="page"':''} href="${root}${key==='home'?'':key+'/'}">${name}</a>`).join('')}</nav><a class="find" href="${root}philosophy/#search">${I('search',18)} 철학 검색</a></div>`
  const physics=link(url('physics-01'),book.title,'기초물리학　·　'+book.chapter)
+ const units=link(url('physics-00'),'제00강. 물리학·화학 단위환산 총정리','기초물리학　·　20장　·　필수 암기 70개')
+ const converter=link(root+'lab/unit-converter/','단위환산 계산기','기초물리학　·　제00강','단위 변환부터 기체의 질량과 체적 계산까지')
  if(page==='home'){
   main.innerHTML=`<section class="sky"><div class="eyebrow">GOOSAGE STUDY</div><h1>물질에서 사유까지</h1>
    <p>실험으로 자연을 탐구하고, 철학으로 삶을 묻습니다.</p>
-   <a href="#subjects">${I('book',17)} 강의 ${all.length+1}편</a><a href="${root}lab/">${I('lab',17)} 실험 ${labs.length}개</a></section>
-   <h2 id="subjects">과목별 교재</h2><div class="duo">${subjects.map(({id,name,field,art,intro},i)=>`<a class="subject ${art}" href="${root}${id}/"><div class="eyebrow">${field}</div><h3>${name}</h3><p>${intro}</p><strong>전체 목차　${i?all.length:1}강 ${I('arrow',17)}</strong></a>`).join('')}</div>
+   <a href="#subjects">${I('book',17)} 강의 ${all.length+2}편</a><a href="${root}lab/">${I('lab',17)} 실험 ${labs.length}개</a></section>
+   <h2 id="subjects">과목별 교재</h2><div class="duo">${subjects.map(({id,name,field,art,intro},i)=>`<a class="subject ${art}" href="${root}${id}/"><div class="eyebrow">${field}</div><h3>${name}</h3><p>${intro}</p><strong>전체 목차　${i?all.length:2}강 ${I('arrow',17)}</strong></a>`).join('')}</div>
    <div class="duo lower"><section><h2>최근 추가된 강의</h2>${recent.map(id=>{if(id==='physics-01')return physics
+   if(id==='physics-00')return units
    const x=all.find(x=>x.id===id);return link(url(x.id),x.title,x.label)}).join('')}</section>
-   <section><h2>실험실</h2>${labCards(labs)}</section></div>`
+   <section><h2>실험실</h2>${converter}${labCards(labs)}</section></div>`
  }else if(page==='physics'){
-  main.innerHTML=banner('기초물리학','자연과학','atom',subjects[0].intro)+`<h2>전체 목차</h2>${physics}<h2>직접 실험하기</h2><div class="duo">${labCards(labs)}</div>`
+  main.innerHTML=banner('기초물리학','자연과학','atom',subjects[0].intro)+`<h2>전체 목차</h2>${units}${physics}<h2>계산과 실험</h2>${converter}<div class="duo">${labCards(labs)}</div>`
+ }else if(page==='physics-00'){
+  $('#focus').innerHTML=I('full',18)
+  readingControls()
+  const {setup}=await import('./units.js'+ver)
+  setup()
+ }else if(page==='converter'){
+  const {setup}=await import('./converter.js'+ver)
+  setup(main,url('physics-00'))
  }else if(page==='lab'){
-  main.innerHTML=banner('실험실','기초물리학','atom','교재 속 실험에서 변수를 조절하고 계산 과정을 확인하세요.')+`<h2>물질과 질량의 개념</h2><div class="duo">${labCards(labs)}</div>`
+  main.innerHTML=banner('실험실','기초물리학','atom','교재 속 실험에서 변수를 조절하고 계산 과정을 확인하세요.')+`<h2>단위와 공식</h2>${converter}<h2>물질과 질량의 개념</h2><div class="duo">${labCards(labs)}</div>`
  }else if(page==='philosophy') library(groups,all,last)
  else if(here) lesson(here,all,groups)
  else throw Error('page')
@@ -96,6 +111,9 @@ function lesson(x,all,groups){
  $('.prose').textContent=x.body
  const current=$('aside [aria-current]')
  $('aside').scrollTop=Math.max(0,current.offsetTop-235)
+ readingControls()
+}
+function readingControls(){
  let size=Number(read('size'))||19
  function resize(delta){
   size=Math.max(16,Math.min(26,size+delta))
